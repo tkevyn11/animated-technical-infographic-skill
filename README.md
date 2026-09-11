@@ -1,0 +1,103 @@
+# Animated Technical Infographic Skill
+
+A reusable Codex skill for creating polished static or animated technical architecture, workflow, process, and data-flow infographics from supplied facts and structure.
+
+It is designed for subjects such as AI systems, RAG pipelines, cloud architectures, software workflows, medical education, scientific concepts, and other information-heavy explainers.
+
+## What it produces
+
+- Static infographic posters as PNG, JPEG, or SVG
+- Animated infographic videos as MP4 or WebM
+- Short looping GIFs
+- Interactive HTML/SVG diagrams
+- Lottie animations when requested
+- A poster-frame PNG alongside an animated deliverable when useful
+
+The skill prioritizes technical accuracy, readable information hierarchy, editable vector components, unambiguous connectors, and restrained narrative animation.
+
+## Installation
+
+Clone this repository into your Codex skills directory.
+
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/tkevyn11/animated-technical-infographic-skill.git "$env:USERPROFILE\.codex\skills\animated-technical-infographic"
+```
+
+### macOS or Linux
+
+```bash
+git clone https://github.com/tkevyn11/animated-technical-infographic-skill.git ~/.codex/skills/animated-technical-infographic
+```
+
+Restart Codex if the skill does not appear immediately.
+
+## Usage
+
+Invoke the skill explicitly with `$animated-technical-infographic` and provide the topic, audience, workflow, exact facts, visual preferences, and desired output format.
+
+Example:
+
+```text
+Use $animated-technical-infographic to create an animated technical
+architecture infographic explaining an enterprise RAG workflow.
+
+Audience: engineering leaders
+Stages: data sources, ingestion, chunking, embeddings, vector search,
+prompt assembly, model response, monitoring, and re-indexing
+Style: clean pastel enterprise design
+Format: 1080×1350 MP4 for LinkedIn, plus a poster-frame PNG
+```
+
+Medical education example:
+
+```text
+Use $animated-technical-infographic to create an educational animated
+workflow explaining how insulin regulates blood glucose. Use only the
+facts and sources I provide, clearly distinguish organs and hormones,
+and include an educational-only note. Export as MP4 and PNG.
+```
+
+## Recommended information to provide
+
+- Title and topic
+- Intended audience
+- Ordered stages or raw source material
+- Exact terminology, facts, metrics, and citations
+- Main path and any feedback loops
+- Preferred colors, branding, icons, and aspect ratio
+- Static, animated, or interactive output
+- Required export format
+
+When the structure is not obvious, the skill first turns the supplied material into a concise production brief before rendering.
+
+## Default design and animation
+
+When no visual direction is supplied, the skill uses a portrait 4:5 layout suitable for LinkedIn, rounded cards, a restrained pastel palette, numbered stages, clear directional arrows, and concise text. Animated social deliverables default to 1080×1350, 30 fps, and approximately 12–20 seconds.
+
+## Implementation approach
+
+Depending on the requested output, the skill can choose among:
+
+- SVG or HTML for crisp static and interactive diagrams
+- React and [Remotion](https://github.com/remotion-dev/remotion) for programmatic video animation
+- Mermaid-style structured input for workflow definition
+- Raster image generation when exact editable text is not required
+
+The workflow is informed by open-source projects including [ai-archi](https://github.com/devganeshg/ai-archi), [Remotion](https://github.com/remotion-dev/remotion), [my_remotion](https://github.com/rutkat/my_remotion), and [flowchart.js](https://github.com/adrai/flowchart.js).
+
+## Repository structure
+
+```text
+.
+├── SKILL.md              Skill behavior and production guidance
+└── agents/
+    └── openai.yaml       Codex display metadata and default prompt
+```
+
+## Notes
+
+- The skill does not treat an AI-generated raster image as sufficient when exact text or technical structure matters.
+- Supplied medical content is presented for education and must not be framed as individualized diagnosis or treatment.
+- External logos and icons should use official or appropriately licensed assets.
