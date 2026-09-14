@@ -81,17 +81,21 @@ When no visual direction is supplied, the skill uses a portrait 4:5 layout suita
 Depending on the requested output, the skill can choose among:
 
 - SVG or HTML for crisp static and interactive diagrams
+- Diagram Design-inspired visual grammar for type selection, semantic styling, connector clarity, accessibility, and finite static-first motion
+- Archify when available for typed architecture/workflow/sequence/data-flow/lifecycle specifications with deterministic validation and delivery
 - React and [Remotion](https://github.com/remotion-dev/remotion) for programmatic video animation
 - Mermaid-style structured input for workflow definition
 - Raster image generation when exact editable text is not required
 
-The workflow is informed by open-source projects including [ai-archi](https://github.com/devganeshg/ai-archi), [Remotion](https://github.com/remotion-dev/remotion), [my_remotion](https://github.com/rutkat/my_remotion), and [flowchart.js](https://github.com/adrai/flowchart.js).
+The workflow is informed by open-source projects including [Diagram Design](https://github.com/cathrynlavery/diagram-design), [Archify](https://github.com/tt-a1i/archify), [ai-archi](https://github.com/devganeshg/ai-archi), [Remotion](https://github.com/remotion-dev/remotion), [my_remotion](https://github.com/rutkat/my_remotion), and [flowchart.js](https://github.com/adrai/flowchart.js). Diagram Design and Archify are MIT-licensed; this repository incorporates their reusable design and validation principles without vendoring their renderer code or icon assets.
 
 ## Repository structure
 
 ```text
 .
 ├── SKILL.md              Skill behavior and production guidance
+├── references/
+│   └── diagram-systems.md  Diagram grammar, motion, and validation contract
 └── agents/
     └── openai.yaml       Codex display metadata and default prompt
 ```

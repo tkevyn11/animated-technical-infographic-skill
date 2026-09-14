@@ -22,15 +22,20 @@ If the user says “image” but asks for animation, produce an animated video p
 ## Workflow
 
 1. Extract the source content into stages, actors, inputs, transformations, outputs, feedback loops, and cross-cutting controls. For medical topics, preserve the user's evidence and add a visible “educational only” note when appropriate; never present an infographic as diagnosis or individualized medical advice.
-2. Design the information architecture before styling. Prefer a clear numbered sequence, short labels, one primary reading direction, and explicit arrow direction. Avoid cramming long prose into small cards.
-3. Build the visual as editable layers or components: background, title, cards, icons, labels, connectors, step markers, highlights, and feedback paths. Prefer SVG/vector assets so text remains sharp and components can animate independently.
-4. Choose the least complex production path that meets the request:
-   - Static image: SVG/HTML, Figma, or a generated raster visual; use a layout tool when exact text is important.
-   - Animated diagram/video: React + Remotion, using sequences, spring/interpolation, SVG path drawing, and moving data markers.
-   - Interactive diagram: self-contained HTML/SVG with step controls and optional Mermaid input.
-   - Do not flatten the source before animation.
-5. Animate in narrative order: title reveal, stage/card entrances, connector draw-on, active-step emphasis, data-flow markers, result/response emphasis, then feedback and monitoring. Use restrained motion, readable pauses, and consistent easing. Do not animate every element simultaneously.
-6. Render and inspect the result at the target dimensions. Check text clipping, contrast, arrow direction, icon meaning, timing, mobile readability, and that the final frame is useful as a still image. Revise any overcrowded card or ambiguous connection.
+2. Choose the visual grammar before styling: architecture for components and boundaries, workflow for actions and decisions, sequence for time-ordered calls, data flow for pipelines and lineage, or lifecycle for states and retries. Prefer one obvious main path and split an overview from detail when a single figure would exceed roughly 12 primary nodes.
+3. Create a structured source of truth before rendering. Represent stable IDs, nodes/stages, relationships, labels, groups/boundaries, emphasis, and optional narrative steps in typed JSON or an equivalent inspectable model. Keep content separate from geometry and styling.
+4. Build the visual as editable layers or components: background, title, cards, icons, labels, connectors, step markers, highlights, and feedback paths. Prefer SVG/vector assets so text remains sharp and components can animate independently. Use semantic design tokens instead of scattering literal colors through the artifact.
+5. Choose the least complex production path that meets the request:
+   - Static editorial diagram: self-contained HTML with inline SVG, using the visual grammar and quality gates distilled from Diagram Design.
+   - Validated architecture/workflow/sequence/data-flow/lifecycle: use Archify when installed or available; author fresh typed input from the user's facts and accept only a passing validation/delivery result.
+   - Animated diagram/video: validate the static structure first, then use React + Remotion for sequences, SVG path drawing, and moving data markers.
+   - Interactive diagram: self-contained HTML/SVG with finite controls and optional Mermaid-derived topology.
+   - Do not flatten the source before animation, and do not combine two layout engines inside one artifact.
+6. Route connectors orthogonally with distinct attachment points, readable labels, and no hidden overlaps or transit through unrelated nodes. Use shape, line treatment, and text in addition to color. Draw connectors behind nodes and reserve strong accent styling for one or two focal elements.
+7. Animate in narrative order: title reveal, stage/card entrances, connector draw-on, active-step emphasis, data-flow markers, result/response emphasis, then feedback and monitoring. Motion must preserve a complete static meaning, finish in a stable state, respect reduced-motion preferences, and avoid endless loops except for a single subtle decorative flow token.
+8. Validate before delivery: check source/schema integrity, content fidelity, connector geometry, label clearance, accessibility, static/no-JavaScript behavior, reduced motion, export dimensions, and visual balance. Treat deterministic checks, browser behavior, and perceptual review as separate evidence; never claim a check that was not performed.
+
+For the detailed routing and quality contract derived from Diagram Design and Archify, read [references/diagram-systems.md](references/diagram-systems.md) when producing a diagram artifact.
 
 ## Default visual direction
 
@@ -57,6 +62,8 @@ The approach is informed by these open-source patterns; consult them only when i
 - [Remotion](https://github.com/remotion-dev/remotion): React-based programmatic video rendering.
 - [my_remotion](https://github.com/rutkat/my_remotion): beginner examples for animated charts and infographic scenes.
 - [flowchart.js](https://github.com/adrai/flowchart.js): text-to-SVG flowcharts.
+- [Diagram Design](https://github.com/cathrynlavery/diagram-design): visual-type selection, editorial design tokens, connector geometry, accessibility, and static-first finite motion.
+- [Archify](https://github.com/tt-a1i/archify): typed diagram specifications, deterministic validation/delivery, grounded interaction, and multi-format export.
 
 ## User-facing prompt pattern
 
