@@ -1,6 +1,8 @@
-# Animated Technical Infographic Skill
+# Animated Infographic & Diagram Maker
 
-A reusable AI-agent skill for turning complex ideas, processes, workflows and system architectures into clear visual explainers: still diagrams, continuous looping GIFs, or short animated videos.
+Turn complex ideas, processes and workflows into clear animated infographics, seamless GIFs and visual explainers.
+
+This reusable AI-agent skill also supports still diagrams and short videos. The original repository and skill command (`$animated-technical-infographic`) remain unchanged for compatibility.
 
 It is designed for subjects such as AI systems, RAG pipelines, cloud architectures, software workflows, medical education, scientific concepts, and other information-heavy explainers.
 

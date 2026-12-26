@@ -3,9 +3,9 @@ name: animated-technical-infographic
 description: Turn complex ideas, workflows, data flows, and system architectures into clear static diagrams or animated visual explainers. Use for a looping animated infographic, GIF, motion diagram, educational visual, LinkedIn graphic, or social-ready workflow explainer.
 ---
 
-# Animated Technical Infographic
+# Animated Infographic & Diagram Maker
 
-Create a technically accurate, readable visual—not merely a decorative AI-generated image. The user may provide a topic, facts, workflow, labels, brand colors, audience, and output format. Treat supplied terminology and numbers as source content and do not invent technical claims.
+Create a technically accurate, readable visual—not merely a decorative AI-generated image. The public-facing name is **Animated Infographic & Diagram Maker**; keep the existing skill identifier for compatibility. The user may provide a topic, facts, workflow, labels, brand colors, audience, and output format. Treat supplied terminology and numbers as source content and do not invent technical claims.
 
 ## Name and output
 

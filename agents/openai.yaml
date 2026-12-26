@@ -1,4 +1,4 @@
 interface:
-  display_name: "Animated Technical Infographic"
+  display_name: "Animated Infographic & Diagram Maker"
   short_description: "Turn complex workflows into clear static or animated visual explainers"
   default_prompt: "Use $animated-technical-infographic to turn the topic and facts I provide into a clear visual explainer. Map the flow, preview the still, and create a seamless looping GIF or the requested format."
