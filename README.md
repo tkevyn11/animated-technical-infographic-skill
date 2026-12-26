@@ -1,6 +1,6 @@
 # Animated Technical Infographic Skill
 
-A reusable Codex skill for creating polished static or animated technical architecture, workflow, process, and data-flow infographics from supplied facts and structure.
+A reusable AI-agent skill for turning complex ideas, processes, workflows and system architectures into clear visual explainers: still diagrams, continuous looping GIFs, or short animated videos.
 
 It is designed for subjects such as AI systems, RAG pipelines, cloud architectures, software workflows, medical education, scientific concepts, and other information-heavy explainers.
 
@@ -13,7 +13,7 @@ It is designed for subjects such as AI systems, RAG pipelines, cloud architectur
 - Lottie animations when requested
 - A poster-frame PNG alongside an animated deliverable when useful
 
-The skill prioritizes technical accuracy, readable information hierarchy, editable vector components, unambiguous connectors, and restrained narrative animation.
+The skill prioritizes factual accuracy, mobile readability, editable vector components, unambiguous connectors, and meaningful motion. It separates still-preview approval from animation so that accepted copy, iconography, and layout are not accidentally changed.
 
 ## Installation
 
@@ -74,7 +74,18 @@ When the structure is not obvious, the skill first turns the supplied material i
 
 ## Default design and animation
 
-When no visual direction is supplied, the skill uses a portrait 4:5 layout suitable for LinkedIn, rounded cards, a restrained pastel palette, numbered stages, clear directional arrows, and concise text. Animated social deliverables default to 1080×1350, 30 fps, and approximately 12–20 seconds.
+When no visual direction is supplied, use a portrait 4:5 layout, clear labels, small icons, restrained colors and directional arrows. For looping social visuals, use a light blueprint grid, navy text, teal/violet accents and a seamless 4–7 second cycle with labels visible throughout. Adjust for reading time and platform constraints. For a finite social video, use 1080×1350, 30 fps, and roughly 12–20 seconds when suitable.
+
+## From idea to finished motion graphic
+
+1. Confirm audience, destination, one takeaway and source facts.
+2. Map the real workflow and exact labels into a structured diagram model.
+3. Make a still preview and agree on layout and icons before rendering when approval is requested.
+4. Animate the approved design with directional arrow pulses, active-step fades, and meaningful icon motion.
+5. Export the requested format. Verify the loop flag, frame delays, last-to-first transition, phone readability, and file size for GIFs.
+6. Deliver the final asset with a poster frame or editable source when useful. Publishing is separate.
+
+See [Production workflow](references/production-workflow.md) for an end-to-end example and quality checklist.
 
 ## Implementation approach
 
@@ -87,7 +98,7 @@ Depending on the requested output, the skill can choose among:
 - Mermaid-style structured input for workflow definition
 - Raster image generation when exact editable text is not required
 
-The workflow is informed by open-source projects including [Diagram Design](https://github.com/cathrynlavery/diagram-design), [Archify](https://github.com/tt-a1i/archify), [ai-archi](https://github.com/devganeshg/ai-archi), [Remotion](https://github.com/remotion-dev/remotion), [my_remotion](https://github.com/rutkat/my_remotion), and [flowchart.js](https://github.com/adrai/flowchart.js). Diagram Design and Archify are MIT-licensed; this repository incorporates their reusable design and validation principles without vendoring their renderer code or icon assets.
+The workflow is informed by open-source projects including [Diagram Design](https://github.com/cathrynlavery/diagram-design), [Archify](https://github.com/tt-a1i/archify), [ai-archi](https://github.com/devganeshg/ai-archi), [Remotion](https://github.com/remotion-dev/remotion), [my_remotion](https://github.com/rutkat/my_remotion), and [flowchart.js](https://github.com/adrai/flowchart.js). Diagram Design is MIT-licensed; Archify has multiple license notices, so check the exact component and revision before using or redistributing its code. This repository incorporates general design and validation principles without vendoring upstream renderer code or icon assets.
 
 ## Repository structure
 
@@ -95,7 +106,8 @@ The workflow is informed by open-source projects including [Diagram Design](http
 .
 ├── SKILL.md              Skill behavior and production guidance
 ├── references/
-│   └── diagram-systems.md  Diagram grammar, motion, and validation contract
+│   ├── diagram-systems.md       Diagram grammar and validation contract
+│   └── production-workflow.md   Still-first workflow and seamless GIF QA
 └── agents/
     └── openai.yaml       Codex display metadata and default prompt
 ```

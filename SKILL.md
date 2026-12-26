@@ -1,6 +1,6 @@
 ---
 name: animated-technical-infographic
-description: Create polished static or animated technical architecture, process, workflow, and data-flow infographics from user-provided topics and facts; use when the user wants an explainer diagram, animated infographic, system architecture visual, or LinkedIn-ready technical visual.
+description: Turn complex ideas, workflows, data flows, and system architectures into clear static diagrams or animated visual explainers. Use for a looping animated infographic, GIF, motion diagram, educational visual, LinkedIn graphic, or social-ready workflow explainer.
 ---
 
 # Animated Technical Infographic
@@ -17,10 +17,11 @@ Use the user's terminology in the deliverable description: “technical process 
 - SVG/HTML: interactive or self-contained animated vector diagram.
 - Lottie JSON: reusable web/app animation when requested.
 
-If the user says “image” but asks for animation, produce an animated video plus a poster-frame PNG when feasible, and explain the distinction.
+If the user asks for an animated infographic image or a seamless GIF, deliver a real looping GIF by default, with a still or MP4 fallback only when useful. For a requested video, deliver MP4/WebM instead. Confirm the destination and format if the difference changes usability.
 
 ## Workflow
 
+0. Establish the audience, destination, one main takeaway, exact format, and what the user has already approved. If a post caption is already locked, keep it unchanged. Ask only about decisions that materially change the design.
 1. Extract the source content into stages, actors, inputs, transformations, outputs, feedback loops, and cross-cutting controls. For medical topics, preserve the user's evidence and add a visible “educational only” note when appropriate; never present an infographic as diagnosis or individualized medical advice.
 2. Choose the visual grammar before styling: architecture for components and boundaries, workflow for actions and decisions, sequence for time-ordered calls, data flow for pipelines and lineage, or lifecycle for states and retries. Prefer one obvious main path and split an overview from detail when a single figure would exceed roughly 12 primary nodes.
 3. Create a structured source of truth before rendering. Represent stable IDs, nodes/stages, relationships, labels, groups/boundaries, emphasis, and optional narrative steps in typed JSON or an equivalent inspectable model. Keep content separate from geometry and styling.
@@ -32,10 +33,12 @@ If the user says “image” but asks for animation, produce an animated video p
    - Interactive diagram: self-contained HTML/SVG with finite controls and optional Mermaid-derived topology.
    - Do not flatten the source before animation, and do not combine two layout engines inside one artifact.
 6. Route connectors orthogonally with distinct attachment points, readable labels, and no hidden overlaps or transit through unrelated nodes. Use shape, line treatment, and text in addition to color. Draw connectors behind nodes and reserve strong accent styling for one or two focal elements.
-7. Animate in narrative order: title reveal, stage/card entrances, connector draw-on, active-step emphasis, data-flow markers, result/response emphasis, then feedback and monitoring. Motion must preserve a complete static meaning, finish in a stable state, respect reduced-motion preferences, and avoid endless loops except for a single subtle decorative flow token.
-8. Validate before delivery: check source/schema integrity, content fidelity, connector geometry, label clearance, accessibility, static/no-JavaScript behavior, reduced motion, export dimensions, and visual balance. Treat deterministic checks, browser behavior, and perceptual review as separate evidence; never claim a check that was not performed.
+7. Make a readable still preview from the structured source before animating. Show the proposed layout and exact labels at phone width; iterate on labels, icons, hierarchy, and flow. When the user requests staged approval, lock the still before rendering motion; otherwise use the preview as an internal quality gate. Reopen approval only for material changes.
+8. Choose a motion mode: static for documentation, finite reveal/step for teaching or a narrated video, or seamless loop for a short animated social graphic. Animate paths and icons in the actual narrative order. Keep the base diagram and all labels visible throughout a loop, use directional connector pulses and gentle active-step crossfades, and animate important icons only when their movement communicates meaning. The topology and text must remain stable.
+9. Export and inspect the rendered file. For a seamless GIF verify the infinite repeat setting, requested dimensions, frame delays, total period, file size, first/last continuity, and readability at feed size. For finite videos or interactive artifacts verify playback and applicable reduced-motion/static behavior. Treat deterministic checks, browser behavior, and perceptual review as separate evidence; never claim an unchecked result.
+10. Deliver the exact approved final asset and a concise description of the format and verified checks. Retain editable source when possible. Do not publish or change any external post without specific authorization; a visual approval alone is not publication approval.
 
-For the detailed routing and quality contract derived from Diagram Design and Archify, read [references/diagram-systems.md](references/diagram-systems.md) when producing a diagram artifact.
+Read [references/diagram-systems.md](references/diagram-systems.md) for visual grammar and routing, and [references/production-workflow.md](references/production-workflow.md) for staged review, export verification, and a worked seamless-loop example.
 
 ## Default visual direction
 
@@ -43,7 +46,7 @@ Unless the user specifies another style, use a portrait 4:5 composition suitable
 
 ## Animation defaults
 
-For a social video, default to 1080×1350, 30 fps, 12–20 seconds, H.264 MP4, with a static opening or closing frame. Use 0.3–0.8 second entrances, 1–2 seconds of reading time per major stage, and a visible moving dot or highlight for data flow. Provide a static PNG poster frame if the user may upload it as an image post.
+For a social looping infographic, default to a 4:5 composition with a light blueprint grid, dark navy text, restrained teal/violet accents, readable static labels, numbered cards, simple icons, and directional connectors. Aim for roughly 4–7 seconds (longer when needed for reading), infinitely repeated with no visible hard reset, blank fade, or end hold. A finite social video can use 1080×1350, 30 fps, 12–20 seconds, H.264 MP4 with a stable opening/closing frame. Adjust to the destination and actual content. Provide a still when useful; do not silently substitute formats.
 
 ## Content and quality rules
 
@@ -51,7 +54,8 @@ For a social video, default to 1080×1350, 30 fps, 12–20 seconds, H.264 MP4, w
 - Use exact user-provided wording for product names, medical terms, metrics, and citations. Flag conflicts or uncertain claims instead of silently correcting them.
 - Keep each card focused on one job. Convert paragraphs into short bullets or labels.
 - Make arrows unambiguous and distinguish the main path from feedback, governance, or monitoring paths.
-- If external icons or logos are used, prefer official brand assets or neutral symbols and respect licensing.
+- If external icons or logos are used, prefer official brand assets, properly licensed assets, or original neutral symbols; do not imply endorsement. Use a generic nodes-and-links graph when illustrating linked notes.
+- Use only fictional, de-identified synthetic examples or explicitly cleared materials in public outputs. Do not include patient identifiers, live clinical dashboards, keys, account details, or private records. Verify any external dependencies before installation or execution and preserve their applicable licenses.
 - For accessibility, maintain contrast, avoid relying on color alone, and include a text summary or captions with the deliverable.
 
 ## Useful implementation references

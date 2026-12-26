@@ -55,11 +55,12 @@ Motion explains a complete diagram and never supplies missing meaning. Choose on
 - `none`: complete stable figure; default for documentation and print.
 - `reveal`: one finite autoplay ending at the complete figure.
 - `step`: explicit previous/next/play controls for teaching or comparison.
-- `loop`: one subtle decorative token on an already visible connector.
+- `loop`: one subtle decorative token on an already visible connector for interactive documentation.
+- `social-loop`: a seamless repeating export (GIF or requested loopable video); directional connector pulses and crossfading highlight states, with optional meaningful icon motion. Use an explicit repeatable timeline and keep all labels visible. See [Production workflow](production-workflow.md).
 
-Keep the source frame complete when JavaScript is unavailable, when printing, and when `prefers-reduced-motion` is enabled. Do not animate topology, node dimensions, semantic text, or connector routes. Limit simultaneous entrances and avoid bounce, shake, glow, particles, random timing, and indefinite blinking.
+Keep the source frame complete when JavaScript is unavailable, when printing, and when `prefers-reduced-motion` is enabled. Do not mutate topology, node dimensions, semantic text, or connector routes. Limit simultaneous entrances and avoid bounce, shake, excessive glow, random timing, or indefinite blinking. For `social-loop`, a restrained glow or a periodic decorative graph-node drift is appropriate when it communicates activity without changing the meaning; its links move with their nodes. Keep that decorative graph distinct from the actual data path.
 
-For MP4/WebM, preserve these semantics when translating the validated diagram into Remotion: sequence semantic stages, animate decorative duplicate paths rather than removing base connectors, and end on a stable poster-quality frame.
+For finite MP4/WebM, preserve these semantics when translating the validated diagram into Remotion: sequence semantic stages, animate decorative duplicate paths rather than removing base connectors, and end on a stable poster-quality frame. For a seamless social GIF, choose periodic motion such that the last-to-first transition looks like an ordinary adjacent frame; never introduce a pause, hard reset or fade-to-blank.
 
 ## Validation evidence
 
@@ -77,6 +78,6 @@ Every SVG should include an accessible short title and one-sentence description.
 This integration adapts general workflow and design principles from:
 
 - Diagram Design, copyright © 2025 Cathryn Lavery, MIT License.
-- Archify, copyright © 2026 tt-a1i and © 2025 Cocoon AI, MIT License.
+- Archify, maintained by tt-a1i. Upstream has multiple license notices (including Apache-2.0 and MIT); consult the license of the exact component/revision before redistribution.
 
 No upstream renderer code or bundled icon assets are included in this skill. If future versions vendor upstream code or assets, include the applicable license and third-party notices with the redistributed files.
